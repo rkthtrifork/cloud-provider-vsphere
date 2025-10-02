@@ -42,8 +42,7 @@ See [helm install](https://helm.sh/docs/helm/helm_install/) for command document
 
 > **Tip**: List all releases using `helm list --all`
 > It may take a few minutes. Confirm the pods are up:
-> `kubectl get pods --namespace $NAMESPACE`
-> `helm list --namespace $NAMESPACE`
+> `kubectl get pods --namespace $NAMESPACE` > `helm list --namespace $NAMESPACE`
 
 If you want to provide your own `vsphere.conf` and Kubernetes secret `vsphere-cpi` (for example, to handle multple datacenters/vCenters or for using zones), you can learn more about the `vsphere.conf` and `vsphere-cpi` secret by reading the following [documentation](https://cloud-provider-vsphere.sigs.k8s.io/tutorials/kubernetes-on-vsphere-with-kubeadm.html) and then running the following command:
 
@@ -89,45 +88,46 @@ See [helm uninstall](https://helm.sh/docs/helm/helm_uninstall/) for command docu
 
 The following table lists the configurable parameters of the vSphere CPI chart and their default values.
 
-|             Parameter                    |            Description              |                  Default               |
-|------------------------------------------|-------------------------------------|----------------------------------------|
-| `podSecurityPolicy.enabled`              | Enable pod sec policy (k8s > 1.17)  |  true                                  |
-| `podSecurityPolicy.annotations`          | Annotations for pd sec policy       |  nil                                   |
-| `securityContext.enabled`                | Enable sec context for container    |  false                                 |
-| `securityContext.runAsUser`              | RunAsUser. Default is `nobody` in   |  1001                                  |
-|                                          |    distroless image                 |                                        |
-| `securityContext.fsGroup`                | FsGroup. Default is `nobody` in     |  1001                                  |
-|                                          |    distroless image                 |                                        |
-| `config.enabled`                         | Create a simple single VC config    |  false                                 |
-| `config.name`                            | Name of the created VC configmap    |  false                                 |
-| `config.vcenter`                         | FQDN or IP of vCenter               |  vcenter.local                         |
-| `config.username`                        | vCenter username                    |  user                                  |
-| `config.password`                        | vCenter password                    |  pass                                  |
-| `config.datacenter`                      | Datacenters within the vCenter      |  dc                                    |
-| `config.secret.create`                   | Create secret for VC config         |  true                                  |
-| `config.secret.name`                     | Name of the created VC secret       |  vsphere-cloud-secret                  |
-| `rbac.create`                            | Create roles and role bindings      |  true                                  |
-| `serviceAccount.create`                  | Create the service account          |  true                                  |
-| `serviceAccount.name`                    | Name of the created service account |  cloud-controller-manager              |
-| `daemonset.annotations`                  | Annotations for CPI pod             |  nil                                   |
-| `daemonset.image`                        | Image for vSphere CPI               |   registry.k8s.io/cloud-pv-vsphere/    |
-|                                          |                                     |       cloud-provider-vsphere           |
-| `daemonset.tag`                          | Tag for vSphere CPI                 |  latest                                |
-| `daemonset.pullPolicy`                   | CPI image pullPolicy                |  IfNotPresent                          |
-| `daemonset.dnsPolicy`                    | CPI dnsPolicy                       |  ClusterFirst                          |
-| `daemonset.cmdline.logging`              | Logging level                       |  2                                     |
-| `daemonset.cmdline.cloudConfig.dir`      | vSphere conf directory              |  /etc/cloud                            |
-| `daemonset.cmdline.cloudConfig.file`     | vSphere conf filename               |  vsphere.conf                          |
-| `daemonset.replicaCount`                 | Node resources                      | 1                                      |
-| `daemonset.resources`                    | Node resources                      | `[]`                                   |
-| `daemonset.podAnnotations`               | Annotations for CPI pod             |  nil                                   |
-| `daemonset.podLabels`                    | Labels for CPI pod                  |  nil                                   |
-| `daemonset.nodeSelector`                 | User-defined node selectors         |  nil                                   |
-| `daemonset.tolerations`                  | User-defined tolerations            |  nil                                   |
-| `daemonset.affinity`                     | User-defined affinities             |  nil                                   |
-| `daemonset.extraVolumes`                 | User-defined volumes                |  `[]`                                  |
-| `daemonset.extraVolumeMounts`            | User-defined volume mounts          |  `[]`                                  |
-| `daemonset.hostAliases`                  | User-defined host aliases           |  `[]`                                  |
+| Parameter                            | Description                               | Default                           |
+| ------------------------------------ | ----------------------------------------- | --------------------------------- |
+| `podSecurityPolicy.enabled`          | Enable pod sec policy (k8s > 1.17)        | true                              |
+| `podSecurityPolicy.annotations`      | Annotations for pd sec policy             | nil                               |
+| `securityContext.enabled`            | Enable sec context for container          | false                             |
+| `securityContext.runAsUser`          | RunAsUser. Default is `nobody` in         | 1001                              |
+|                                      | distroless image                          |                                   |
+| `securityContext.fsGroup`            | FsGroup. Default is `nobody` in           | 1001                              |
+|                                      | distroless image                          |                                   |
+| `config.enabled`                     | Create a simple single VC config          | false                             |
+| `config.name`                        | Name of the created VC configmap          | false                             |
+| `config.vcenter`                     | FQDN or IP of vCenter                     | vcenter.local                     |
+| `config.username`                    | vCenter username                          | user                              |
+| `config.password`                    | vCenter password                          | pass                              |
+| `config.datacenter`                  | Datacenters within the vCenter            | dc                                |
+| `config.secret.create`               | Create secret for VC config               | true                              |
+| `config.secret.name`                 | Name of the created VC secret             | vsphere-cloud-secret              |
+| `rbac.create`                        | Create roles and role bindings            | true                              |
+| `serviceAccount.create`              | Create the service account                | true                              |
+| `serviceAccount.name`                | Name of the created service account       | cloud-controller-manager          |
+| `daemonset.annotations`              | Annotations for CPI pod                   | nil                               |
+| `daemonset.image`                    | Image for vSphere CPI                     | registry.k8s.io/cloud-pv-vsphere/ |
+|                                      |                                           | cloud-provider-vsphere            |
+| `daemonset.tag`                      | Tag for vSphere CPI                       | latest                            |
+| `daemonset.pullPolicy`               | CPI image pullPolicy                      | IfNotPresent                      |
+| `daemonset.dnsPolicy`                | CPI dnsPolicy                             | ClusterFirst                      |
+| `daemonset.cmdline.logging`          | Logging level                             | 2                                 |
+| `daemonset.cmdline.cloudConfig.dir`  | vSphere conf directory                    | /etc/cloud                        |
+| `daemonset.cmdline.cloudConfig.file` | vSphere conf filename                     | vsphere.conf                      |
+| `daemonset.extraEnv`                 | Extra environment variables for DaemonSet | `[]`                              |
+| `daemonset.replicaCount`             | Node resources                            | 1                                 |
+| `daemonset.resources`                | Node resources                            | `[]`                              |
+| `daemonset.podAnnotations`           | Annotations for CPI pod                   | nil                               |
+| `daemonset.podLabels`                | Labels for CPI pod                        | nil                               |
+| `daemonset.nodeSelector`             | User-defined node selectors               | nil                               |
+| `daemonset.tolerations`              | User-defined tolerations                  | nil                               |
+| `daemonset.affinity`                 | User-defined affinities                   | nil                               |
+| `daemonset.extraVolumes`             | User-defined volumes                      | `[]`                              |
+| `daemonset.extraVolumeMounts`        | User-defined volume mounts                | `[]`                              |
+| `daemonset.hostAliases`              | User-defined host aliases                 | `[]`                              |
 
 Specify each parameter using the `--set key=value[,key=value]` argument to `helm install` using Helm v3.X. For example,
 

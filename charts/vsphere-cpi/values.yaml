@@ -60,6 +60,7 @@ daemonset:
       dir: "/etc/cloud"
       file: "vsphere.conf"
     additionalParams: {}
+  extraEnv: []
   replicaCount: 1
   resources: {}
   # limits:

@@ -72,6 +72,8 @@ spec:
           {{- range $key, $value := .Values.daemonset.cmdline.additionalParams }}
           - --{{ $key }}{{ if $value }}={{ $value }}{{ end }}
           {{- end }}
+        env:
+          {{- toYaml .Values.daemonset.extraEnv | nindent 10 }}
         volumeMounts:
           - mountPath: {{ .Values.daemonset.cmdline.cloudConfig.dir }}
             name: vsphere-config-volume
